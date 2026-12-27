@@ -1,6 +1,12 @@
 [req]
 distinguished_name=req_distinguished_name
 prompt = no
+x509_extensions = v3_ca
+
+[ v3_ca ]
+basicConstraints = critical,CA:TRUE
+keyUsage = critical,keyCertSign,cRLSign
+subjectKeyIdentifier = hash
 
 [ req_distinguished_name ]
 C=FR
