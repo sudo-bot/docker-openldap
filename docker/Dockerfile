@@ -1,7 +1,7 @@
 # See: https://www.docker.com/blog/faster-multi-platform-builds-dockerfile-cross-compilation-guide/
 
 # fetch the vendor with the builder platform to avoid qemu issues (https://github.com/docker/buildx/issues/395)
-FROM --platform=$TARGETPLATFORM alpine:3.19 as build-env-sasl
+FROM --platform=$TARGETPLATFORM alpine:3.25 as build-env-sasl
 
 ARG TARGETPLATFORM
 ARG BUILDPLATFORM
@@ -9,7 +9,7 @@ ARG BUILDPLATFORM
 WORKDIR /workspace
 
 COPY saslauth-APKBUILD /workspace/APKBUILD
-COPY fix-srp-setpass.patch /workspace/fix-srp-setpass.patch
+COPY fix-srp-setpass.patch sasl2-m4.patch time-h-gcc14.patch gcc15.patch /workspace/
 ENV RSA_PRIVATE_KEY_NAME="sudo-bot@wdes.fr-temp.rsa"
 
 RUN apk add --no-cache --update alpine-sdk && \
@@ -22,17 +22,17 @@ RUN apk add --no-cache --update alpine-sdk && \
     mv /root/.abuild/sudo-bot@wdes.fr-*.rsa /root/packages/${RSA_PRIVATE_KEY_NAME}
 
 # fetch the vendor with the builder platform to avoid qemu issues (https://github.com/docker/buildx/issues/395)
-FROM --platform=$TARGETPLATFORM alpine:3.19
+FROM --platform=$TARGETPLATFORM alpine:3.25
 
 ARG TARGETPLATFORM
 ARG BUILDPLATFORM
 
 # See: https://www.openldap.org/software/release/changes.html
-# See: https://git.openldap.org/openldap/openldap/-/tree/OPENLDAP_REL_ENG_2_6_5
-# See: https://pkgs.alpinelinux.org/packages?name=openldap&branch=v3.19
-ARG RELEASE_VERSION=2.6.6-r1
-# See: https://pkgs.alpinelinux.org/packages?name=cyrus-sasl&branch=v3.19
-ARG CYRUS_SASL_VERSION=2.1.28-r5
+# See: https://git.openldap.org/openldap/openldap/-/tree/OPENLDAP_REL_ENG_2_6_15
+# See: https://pkgs.alpinelinux.org/packages?name=openldap&branch=v3.25
+ARG RELEASE_VERSION=2.6.15-r0
+# See: https://pkgs.alpinelinux.org/packages?name=cyrus-sasl&branch=v3.25
+ARG CYRUS_SASL_VERSION=2.1.28-r9
 
 # Metadata params
 ARG VCS_REF
