@@ -16,8 +16,9 @@ RUN apk add --no-cache --update alpine-sdk && \
     mkdir /root/.abuild && \
     echo -e '\nPACKAGER="Sudo Bot <sudo-bot@wdes.fr>"' >> /root/.abuild/abuild.conf && \
     abuild-keygen -a -n && \
+    cp /root/.abuild/sudo-bot@wdes.fr-*.rsa.pub /etc/apk/keys/ && \
     apk add --no-cache gdbm-dev openssl-dev linux-pam-dev py3-sphinx sqlite-dev openldap-dev automake autoconf libtool && \
-    abuild -F && \
+    abuild -F -P /root/packages && \
     mv /root/.abuild/sudo-bot@wdes.fr-*.rsa.pub /root/packages/${RSA_PRIVATE_KEY_NAME}.pub && \
     mv /root/.abuild/sudo-bot@wdes.fr-*.rsa /root/packages/${RSA_PRIVATE_KEY_NAME}
 
